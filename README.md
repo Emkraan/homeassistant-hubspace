@@ -12,7 +12,7 @@
   <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-blue.svg?style=for-the-badge" alt="HACS Custom"></a>
   <a href="https://github.com/Emkraan/homeassistant-hubspace/releases"><img src="https://img.shields.io/github/v/release/Emkraan/homeassistant-hubspace?include_prereleases&style=for-the-badge" alt="Latest release"></a>
   <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-2025.1%2B-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white" alt="HA 2025.1+"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green?style=for-the-badge" alt="License"></a>
 </p>
 
 <div align="center">
@@ -249,5 +249,5 @@ integration.
 
 ## License
 
-MIT - see [LICENSE](LICENSE). The vendored `aioafero` client retains its
+Apache License 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). The vendored `aioafero` client retains its
 own MIT copyright; see the Credits & attribution section above.
