@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12.1 (2026-12-17)
+
+### Fixed
+- Fans that advertise `power / fan-power` (for example Home Decorators 5-speed ceiling
+  fans) ignored the OFF command: the integration sent `functionInstance: null` instead of
+  the advertised instance. The power instance reported by the device is now kept and used
+  for on, off and speed 0 (issue #44).
+
+### Added
+- A `tests/` suite and a `Tests` workflow; the first tests cover the fan power instance.
+
 ## 2026.8.10 (2026-08-10)
 
 Repo standard compliance updates. No functional changes since 2026.7.3.
