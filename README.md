@@ -233,7 +233,8 @@ proactively with a safety margin rather than waiting for a request to fail.
 Every device exposes a set of "functions" (its capability schema) and
 "states" (current values), keyed by `(functionClass, functionInstance)` -
 e.g. a combo fixture's power state might be keyed `power` /
-`light-power` vs `power` / `fan-power`. State is fetched on two cadences: a
+`light-power` vs `power` / `fan-power`. Commands, off included, are sent with the
+instance the device reports (some ceiling fans only accept `fan-power`). State is fetched on two cadences: a
 cheap per-device delta poll (30s default) and a more expensive full
 discovery poll (hourly default) that picks up new/removed devices.
 
