@@ -92,7 +92,11 @@ class FanController(BaseResourcesController[Fan]):
         binary_sensors: dict[str, AferoBinarySensor] = {}
         for state in afero_device.states:
             if state.functionClass == "power":
-                on = features.OnFeature(on=state.value == "on")
+                # Keep the instance the device reports (some fans advertise
+                # ``power / fan-power``); an OFF sent with a null instance is ignored.
+                on = features.OnFeature(
+                    on=state.value == "on", func_instance=state.functionInstance
+                )
             elif state.functionClass == "fan-speed":
                 speeds = get_function_from_device(
                     afero_device.functions, state.functionClass, state.functionInstance
@@ -195,11 +199,12 @@ class FanController(BaseResourcesController[Fan]):
         """
         update_obj = FanPut()
         cur_item = self.get_device(device_id)
+        power_instance = cur_item.on.func_instance if cur_item.on is not None else None
         if on is not None:
-            update_obj.on = features.OnFeature(on=on)
+            update_obj.on = features.OnFeature(on=on, func_instance=power_instance)
         if speed is not None and cur_item.speed is not None:
             if speed == 0:
-                update_obj.on = features.OnFeature(on=False)
+                update_obj.on = features.OnFeature(on=False, func_instance=power_instance)
             else:
                 update_obj.speed = features.SpeedFeature(speed=speed, speeds=cur_item.speed.speeds)
         if preset is not None and cur_item.preset is not None:
