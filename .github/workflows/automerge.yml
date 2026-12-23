@@ -14,7 +14,7 @@ on:
   pull_request_review:
     types: [submitted]
   workflow_run:
-    workflows: ["Validate", "Tests"]
+    workflows: ["Validate"]
     types: [completed]
   schedule:
     - cron: "7 6,18 * * *"

@@ -23,6 +23,8 @@ PY_DEPS=()                               # what CI installs for its Python tests
 shard_plan() { :; }                      # optional: print a work list of test modules for a directory ($1), one per line
 extra_checks() {                         # repo-specific CI steps: run_unittests <label> <dir> <changed-pattern>, run_step <label> <cmd...>
   :
+  # pytest-homeassistant-custom-component installs the Home Assistant core.
+  # preflight: tests stay in CI: python -m pytest tests -q: heavy-runtime
   # A CI test step that stays in CI (needs a browser, a service, a secret or a heavy runtime) is named, one line each:
   #   # preflight: tests stay in CI: <the CI command>: <browser|service|secret|heavy-runtime>
 }
