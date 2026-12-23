@@ -18,6 +18,14 @@ jobs:
         with:
           python-version: "3.15"
       - name: Install test dependencies
-        run: pip install --quiet pytest-homeassistant-custom-component beautifulsoup4 securelogging
+        # Install against the version list Home Assistant ships. Without it pip takes the newest release of
+        # a library the test kit patches, and a new major (habluetooth 10) breaks every test. The two
+        # --no-deps installs only fetch that list, so the dependencies are resolved and built once.
+        run: |
+          pip install --quiet --no-deps pytest-homeassistant-custom-component
+          core=$(python -c 'from importlib.metadata import requires; print(next(r for r in requires("pytest-homeassistant-custom-component") if r.startswith("homeassistant==")))')
+          pip install --quiet --no-deps "$core"
+          constraints=$(python -c 'from importlib.util import find_spec; print(find_spec("homeassistant").submodule_search_locations[0] + "/package_constraints.txt")')
+          pip install --quiet -c "$constraints" pytest-homeassistant-custom-component beautifulsoup4 securelogging
       - name: Run tests
         run: python -m pytest tests -q
