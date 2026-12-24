@@ -57,7 +57,7 @@ jobs:
   ci:
     name: ci
     needs: [validate, base, test]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: always()
     steps:
       - name: Report pass
